@@ -74,6 +74,25 @@
         </div>
         <img :src="layoutEvent" alt="" />
       </div>
+      <div class="w-full mt-5 mb-10">
+        <div class="w-full text-center text-slate-900 mb-5 text-md font-bold">
+          Denah Kursi
+        </div>
+        <iframe
+          :src="`${denahKursi}#view=FitH`"
+          title="Denah Kursi"
+          class="denah-kursi"
+          loading="lazy"
+        ></iframe>
+        <a
+          :href="denahKursi"
+          target="_blank"
+          rel="noopener"
+          class="block w-full mt-3 text-center text-sm font-semibold text-column"
+        >
+          Buka Denah Kursi
+        </a>
+      </div>
       <!-- <div class="section-lokasi text-center">
         <h2 class="text-section text-lg font-bold text-slate-900 mt-2 mb-4">
           Lokasi
@@ -107,6 +126,7 @@
 <script setup>
 import { useRouter } from "vue-router";
 import layoutEvent from "./assets/layout.jpg";
+import denahKursi from "./denah-kursi.pdf?url";
 const url = useRequestURL();
 
 const router = useRouter();
@@ -142,6 +162,13 @@ setTimeout(() => {
 }
 .text-column {
   color: #0e4eb7 !important;
+}
+.denah-kursi {
+  width: 100%;
+  height: 600px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #fff;
 }
 .container {
   max-width: 600px !important;
